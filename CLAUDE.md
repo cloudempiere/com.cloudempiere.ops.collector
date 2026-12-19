@@ -7,6 +7,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 > The authoritative design is **`docs/ADR-001-iDempiere-Operational-Observability.md`** — read it
 > before non-trivial work; section numbers (§4.x, §11.x) are referenced throughout the code.
 
+## Run Maven through `mvn-locked.sh` (OPS-129)
+
+Builds and tests on one machine share a Maven repository. So where this repo's instructions say `mvn` or `./mvnw`, run this
+instead, from the same folder and with the same arguments:
+
+```bash
+<your iDempiereCLDE checkout>/scripts/mvn-locked.sh clean verify -DskipTests
+```
+
+Use `verify`, not `install`, except for a step that installs a parent POM. `mvn-locked.sh` ignores bundles installed in the
+shared repository, so name the core you compile against: see *Worktrees share one Maven repository* in iDempiereCLDE's
+`CLAUDE.md`. CI runs Maven directly, unchanged.
+
 ## What this is
 
 An in-JVM OSGi **operational-observability collector** for iDempiere (ADR-001): it surfaces what
